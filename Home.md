@@ -8,4 +8,4 @@ The *Teledildonics Control Protocol* (TDCP) is a standard (or rather set of stan
   * [TDCP over serial](TDCP-over-serial) is implementation of this standard over serial connection (RS-232).
 * [Authenticated TDCP (ATDCP)](ATDCP-Standard)
   * Encapsulates the base TDCP standard and adds authentication and integrity checks.
-  * [ATDCP over IRC](ATDCP-over-IRC) is implementation of this standard over [Interner Relay Chat](https://en.wikipedia.org/wiki/Internet_Relay_Chat)
+  * [ATDCP over IRC](ATDCP-over-IRC) is implementation of this standard over [Internet Relay Chat](https://en.wikipedia.org/wiki/Internet_Relay_Chat)
