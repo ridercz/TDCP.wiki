@@ -29,7 +29,7 @@ The master device typically offers some kind of user interface to control the sl
 
 Gateways act as intermediaries and have characteristics of both masters and slaves. They can join multiple slaves together, add some own functionality and/or offer translation between different implementation of the protocol.
 
-Typical example of TDCP Gateway might be software running on user's computer or mobile device. It might for example translate local [TDCP over RS232](TDCP-over-RS232) communication with cable- or Bluetooth controlled Slave to [ATDCP over IRC](ATDCP-over-IRC) and allow the slave to be controlled over the Internet. 
+Typical example of TDCP Gateway might be software running on user's computer or mobile device. It might for example translate local [TDCP over serial](TDCP-over-serial) communication with cable- or Bluetooth controlled Slave to [ATDCP over IRC](ATDCP-over-IRC) and allow the slave to be controlled over the Internet. 
 
 The gateway may add its own sensors or acutators. For example it may add bearing, speed and geographic position from its own sensors.
 
@@ -62,7 +62,7 @@ This message has no arguments. Upon receiving, slave MUST respond with `TDS:ID` 
 
 **Example:**
 
-    TDS:ID NAME=My Device,MODEL=TDCS Example Device,VENDOR=ACME Corporation Ltd.,VERSION=1.0.0
+    TDS:ID TDCPV=1.0,NAME=My Device,MODEL=TDCS Example Device,VENDOR=ACME Corporation Ltd.,VERSION=1.0.0
 
 ### TDM:MAP (Master Device Map Request)
 
@@ -112,7 +112,7 @@ This message contains list of all available interfaces and their current values.
 
 **Example:**
 
-    TDS:STATUS STMP00=20,SHRS00=60,AELS00=00000000,AELS01=00000000,AVIB00=ff
+    TDS:STATUS STMP00=20,SHRS00=60,AELS00=00000000,AELS01=00000000,AVIB00=FF
 
 ### TDS:ERROR (Slave Error Response)
 
