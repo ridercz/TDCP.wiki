@@ -32,3 +32,33 @@ Gateways act as intermediaries and have characteristics of both masters and slav
 Typical example of TDCP Gateway might be software running on user's computer or mobile device. It might for example translate local TDCP communication with cable- or Bluetooth controlled Slave to [ATDCP over IRC](ATDCP-over-IRC) and allow the slave to be controlled over the Internet. 
 
 The gateway may add its own sensors or acutators. For example it may add bearing, speed and geographic position from its own sensors.
+
+## Messages
+
+Messages are either send from master to slave (they have prefix `TDM:`) or from slave to master (with the `TDS:` prefix). Messages are strings in the following general format:
+
+    PREFIX:TYPE NAME1=value1,NAME2=value2...
+
+* `PREFIX` is required and identifies the string as TDCS message and specifies if the message is from slave to master (`TDS`) or from master to slave (`TDM`).
+* `TYPE` is required and denotes the message type (see below).
+* `NAME=value` pairs are optional (may be required for specific message types) and contain arguments of the message.
+
+The messages and their values are case sensitive and are generally in UPPERCASE. Values may contain any printable 7-bit ASCII characters, except CR, LF, TAB and COMMA.
+
+### TDM:ID (Master Identification Request)
+
+    TDM:ID
+
+This message has no arguments. Upon receiving, slave MUST respond with `TDS:ID` message.
+
+### TDS:ID (Slave Identification)
+
+    TDS:ID NAME=device name,MODEL=device model,VENDOR=device vendor,VERSION=device version
+
+* `NAME` is arbitrary string. The device SHOULD allow user to set custom name, if practical.
+* `MODEL` and `VENDOR` are arbitrary strings defined by vendor.
+* `VERSION` is numeric version number in the `major.minor.revision` format, ie. `1.0.0`.
+
+**Example:**
+
+    TDS:ID NAME=My Device,MODEL=TDCS Example Device,VENDOR=ACME Corporation Ltd.,VERSION=1.0.0
