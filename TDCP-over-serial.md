@@ -1,4 +1,4 @@
-# TDCP Over Serial
+## Purpose
 
 This document describes [TDCP](TDCP-Standard) communication over serial (RS-232) connection.
 
